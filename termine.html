@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termine – Bienenzuchtverein Holz</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="kopf"></header>
+<main>
+<section class="seitenkopf">
+  <div class="wrap">
+    <div>
+      <h1>Termine: Hier treffen Sie uns</h1>
+      <p class="lead">Ob Markt, Fest oder Umwelttag: An unserem Stand können Sie Honig probieren, Waben ansehen und uns alles fragen, was Sie über Bienen wissen möchten.</p>
+    </div>
+    <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="12" y="22" width="96" height="86" rx="14" fill="#fff" stroke="#0a6e37" stroke-width="4"/><rect x="12" y="22" width="96" height="26" rx="12" fill="#0a6e37"/><rect x="34" y="12" width="8" height="20" rx="4" fill="#064424"/><rect x="78" y="12" width="8" height="20" rx="4" fill="#064424"/><path d="M60 58l17 10v20L60 98 43 88V68z" fill="#f7c600"/></svg>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="termine" id="liste"></div>
+    <h2 style="margin-top:48px">Noch ohne festes Datum</h2>
+    <div class="termine" id="offen"></div>
+    <p class="klein" style="margin-top:28px">Mit „vorläufig“ markierte Daten können sich noch ändern. Die genauen Zeiten ergänzen wir, sobald sie feststehen.</p>
+  </div>
+</section>
+</main>
+<footer id="fuss"></footer>
+<script src="js/termine.js"></script>
+<script src="js/site.js"></script>
+<script>
+{
+const alle=terminListe(),n=naechsterTermin(),h=heute();
+const karte=t=>{
+  const vorbei=t.d&&t.e<h,ist=n&&t.id===n.id;
+  return `<article class="termin${ist?" naechster":""}${vorbei?" vorbei":""}" id="${t.id}">
+    <div class="kal">${t.d?`<b>${t.d.getDate()}</b><i>${MONATE[t.d.getMonth()]}</i><i>${t.d.getFullYear()}</i>`:`<b>?</b><i>folgt</i>`}</div>
+    <div><h3>${esc(t.titel)}${ist?'<span class="tag gruen">als Nächstes</span>':""}${t.vorlaeufig?'<span class="tag">vorläufig</span>':""}${vorbei?'<span class="tag">vorbei</span>':""}</h3>
+    <p class="meta">${esc(datumText(t))}${t.zeit?" · "+esc(t.zeit):""}${t.ort?" · "+esc(t.ort):""}</p>
+    <p>${esc(t.text)}</p></div></article>`};
+const mit=alle.filter(t=>t.d),ohne=alle.filter(t=>!t.d);
+document.getElementById("liste").innerHTML=mit.length?mit.map(karte).join(""):'<p>Zurzeit sind keine Termine eingetragen.</p>';
+document.getElementById("offen").innerHTML=ohne.length?ohne.map(karte).join(""):'<p class="klein">Alle Termine haben ein Datum.</p>';
+if(location.hash){const z=document.querySelector(location.hash);if(z)z.scrollIntoView()}
+}
+</script>
+</body>
+</html>

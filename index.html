@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bienenzuchtverein Holz</title>
+<meta name="description" content="Bienenzuchtverein Holz (Heusweiler, Saarland): Imkern lernen, Paten finden, Mitglied werden. Lernpfad für Einsteiger, Termine und Schwarmmeldung.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="kopf"></header>
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Imkern lernen in Holz <span>mit Paten an Ihrer Seite</span></h1>
+      <p class="lead">Ein eigenes Bienenvolk im Garten, der erste selbst geschleuderte Honig, ein Hobby mitten in der Natur: Wir zeigen Ihnen, wie es geht. Vorkenntnisse brauchen Sie keine, nur Neugier.</p>
+      <div class="btns">
+        <a class="btn" href="lernpfad.html">Lernpfad starten</a>
+        <a class="btn rand" href="mitglied.html">Mitglied werden</a>
+      </div>
+      <a class="termin-chip" data-naechster-termin href="termine.html">Nächster Termin</a>
+    </div>
+    <svg class="hero-bild" viewBox="0 0 600 500" role="img" aria-label="Gezeichnete Szene: Bienenbeute auf einer Blumenwiese, Bienen fliegen zu den Blüten">
+      <defs>
+        <path id="hx" d="M0-30 26-15v30L0 30-26 15v-30z"/>
+        <linearGradient id="him" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7c2"/><stop offset="1" stop-color="#fff3a6" stop-opacity="0"/></linearGradient>
+        <linearGradient id="wiese" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fbf6a"/><stop offset="1" stop-color="#0a6e37"/></linearGradient>
+        <linearGradient id="holz" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f7c600"/><stop offset=".75" stop-color="#e5a800"/><stop offset="1" stop-color="#b97d00"/></linearGradient>
+        <g id="biene">
+          <ellipse cx="-6" cy="-9" rx="8" ry="5" fill="#fff" opacity=".9" stroke="#1c2a1e" stroke-width="1.2" transform="rotate(-25 -6 -9)"/>
+          <ellipse cx="5" cy="-10" rx="8" ry="5" fill="#fff" opacity=".9" stroke="#1c2a1e" stroke-width="1.2" transform="rotate(20 5 -10)"/>
+          <ellipse cx="0" cy="0" rx="12" ry="8" fill="#f7c600" stroke="#1c2a1e" stroke-width="1.6"/>
+          <path d="M-3-7.5v15M4-7v14" stroke="#1c2a1e" stroke-width="3"/>
+          <circle cx="12" cy="-1" r="5" fill="#1c2a1e"/>
+        </g>
+        <g id="bluete">
+          <g fill="#fff">
+            <ellipse cx="0" cy="-10" rx="6" ry="10"/><ellipse cx="0" cy="10" rx="6" ry="10"/>
+            <ellipse cx="-10" cy="0" rx="10" ry="6"/><ellipse cx="10" cy="0" rx="10" ry="6"/>
+          </g>
+          <circle r="6" fill="#f7c600"/>
+        </g>
+      </defs>
+      <rect width="600" height="500" fill="url(#him)"/>
+      <!-- Waben als Sonne -->
+      <g fill="#f7c600" opacity=".9">
+        <use href="#hx" x="470" y="90"/><use href="#hx" x="522" y="90" opacity=".55"/><use href="#hx" x="496" y="135" opacity=".75"/><use href="#hx" x="444" y="135" opacity=".4"/><use href="#hx" x="496" y="45" opacity=".35"/>
+      </g>
+      <!-- Hügel -->
+      <path d="M0 330c90-60 200-70 300-40s210 20 300-30v240H0z" fill="#a8e6b8" opacity=".55"/>
+      <path d="M0 370c120-40 230-30 330 0s190 10 270-20v170H0z" fill="url(#wiese)"/>
+      <!-- Baum -->
+      <rect x="66" y="250" width="14" height="110" rx="5" fill="#6b4b1f"/>
+      <circle cx="73" cy="230" r="52" fill="#0a6e37"/><circle cx="100" cy="250" r="34" fill="#18894a"/><circle cx="48" cy="255" r="30" fill="#18894a"/>
+      <!-- Beute: Schatten, Ständer, Zargen, Deckel -->
+      <ellipse cx="300" cy="438" rx="120" ry="16" fill="#064424" opacity=".45"/>
+      <rect x="215" y="405" width="12" height="34" fill="#6b4b1f"/><rect x="373" y="405" width="12" height="34" fill="#6b4b1f"/>
+      <rect x="200" y="395" width="200" height="14" rx="3" fill="#8a6326"/>
+      <g stroke="#7a5200" stroke-width="2">
+        <rect x="215" y="330" width="170" height="65" rx="4" fill="url(#holz)"/>
+        <rect x="215" y="265" width="170" height="65" rx="4" fill="url(#holz)"/>
+        <rect x="215" y="215" width="170" height="50" rx="4" fill="url(#holz)"/>
+      </g>
+      <rect x="215" y="265" width="170" height="5" fill="#fff3a6" opacity=".7"/><rect x="215" y="330" width="170" height="5" fill="#fff3a6" opacity=".7"/>
+      <rect x="236" y="290" width="32" height="10" rx="5" fill="#7a5200"/><rect x="332" y="290" width="32" height="10" rx="5" fill="#7a5200"/>
+      <path d="M203 215h194l-10-26H213z" fill="#0a6e37" stroke="#064424" stroke-width="2"/>
+      <rect x="203" y="208" width="194" height="9" fill="#064424"/>
+      <!-- Flugloch -->
+      <rect x="265" y="385" width="70" height="9" rx="3" fill="#1c2a1e"/>
+      <!-- Blüten im Vordergrund -->
+      <g>
+        <path d="M80 470v-55M120 480v-70M470 470v-60M520 480v-50M430 482v-40M160 485v-38" stroke="#064424" stroke-width="4"/>
+        <use href="#bluete" x="80" y="410"/><use href="#bluete" x="120" y="405" transform="rotate(20 120 405)"/>
+        <use href="#bluete" x="470" y="405"/><use href="#bluete" x="520" y="425" transform="rotate(15 520 425)"/>
+        <g transform="translate(430 440) scale(.8)"><use href="#bluete"/></g>
+        <g transform="translate(160 445) scale(.75)"><use href="#bluete"/></g>
+        <g fill="#f7c600"><circle cx="40" cy="460" r="7"/><circle cx="560" cy="470" r="7"/><circle cx="200" cy="475" r="6"/><circle cx="400" cy="478" r="6"/></g>
+      </g>
+      <!-- Flugwege -->
+      <g fill="none" stroke="#a86f00" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round" opacity=".8">
+        <path d="M300 385c-40-30-120-40-150-110S190 140 260 120"/>
+        <path d="M335 390c60-10 110-60 140-140"/>
+        <path d="M270 392c-80 10-150 0-190 18"/>
+      </g>
+      <g class="flug"><use href="#biene" x="262" y="118"/></g>
+      <g class="flug b"><use href="#biene" x="478" y="246" transform="rotate(-30 478 246)"/></g>
+      <g class="flug c"><use href="#biene" x="88" y="404"/></g>
+      <g class="flug b"><use href="#biene" x="150" y="268" transform="scale(.8) translate(37 67)"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Warum gerade jetzt mit dem Imkern anfangen?</h2>
+    <p class="lead">Honigbienen brauchen Menschen, die sich um sie kümmern. Und wer einmal am offenen Volk gestanden hat, kommt meistens wieder.</p>
+    <div class="raster">
+      <div class="karte">
+        <svg class="wabe-icon" viewBox="-30 -32 60 64" aria-hidden="true"><path d="M0-30 26-15v30L0 30-26 15v-30z" fill="#f7c600"/><path d="M-10 6c0-12 20-12 20 0 0 8-10 14-10 14S-10 14-10 6z" fill="#fff3a6"/></svg>
+        <h3>Eigener Honig</h3>
+        <p>Ein gesundes Volk kann in einem guten Jahr mehr Honig liefern, als eine Familie braucht. Der Rest wird verschenkt oder verkauft.</p>
+      </div>
+      <div class="karte">
+        <svg class="wabe-icon" viewBox="-30 -32 60 64" aria-hidden="true"><path d="M0-30 26-15v30L0 30-26 15v-30z" fill="#0a6e37"/><circle cx="0" cy="0" r="7" fill="#f7c600"/><g fill="#fff"><circle cx="0" cy="-12" r="6"/><circle cx="0" cy="12" r="6"/><circle cx="-12" cy="0" r="6"/><circle cx="12" cy="0" r="6"/></g><circle r="6" fill="#f7c600"/></svg>
+        <h3>Gut für die Natur</h3>
+        <p>Bienen bestäuben Obstbäume, Gärten und Wildpflanzen in Holz und Umgebung. Ihre Nachbarn merken es an der Kirschernte.</p>
+      </div>
+      <div class="karte">
+        <svg class="wabe-icon" viewBox="-30 -32 60 64" aria-hidden="true"><path d="M0-30 26-15v30L0 30-26 15v-30z" fill="#f7c600"/><circle cx="-7" cy="-4" r="6" fill="#1c2a1e"/><circle cx="8" cy="-4" r="6" fill="#0a6e37"/><path d="M-17 16c2-9 18-9 20 0M-2 16c2-9 18-9 20 0" fill="#1c2a1e"/></svg>
+        <h3>Nie allein am Volk</h3>
+        <p>Erfahrene Mitglieder begleiten Sie als Paten durch Ihr erstes Bienenjahr: bei der ersten Durchsicht, beim Schwarm, bei der Ernte.</p>
+      </div>
+      <div class="karte">
+        <svg class="wabe-icon" viewBox="-30 -32 60 64" aria-hidden="true"><path d="M0-30 26-15v30L0 30-26 15v-30z" fill="#0a6e37"/><path d="M-12-10h24v20h-24z" fill="#fff3a6"/><path d="M-12-4h24M-12 3h24" stroke="#0a6e37" stroke-width="2"/></svg>
+        <h3>Wissen aus der Region</h3>
+        <p>Was blüht wann im Köllertal? Wo stehen gute Bienenplätze? Solche Fragen beantwortet kein Buch so gut wie ein Imker von nebenan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band gruen">
+  <div class="wrap zwei">
+    <div>
+      <h2>Ein Bienenvolk in Zahlen</h2>
+      <p class="lead">Klingt nach viel? Ist es auch. Trotzdem passt ein Volk in eine Kiste, die kaum größer ist als ein Umzugskarton.</p>
+      <a class="btn honig" href="lernpfad.html">Mehr im Lernpfad</a>
+    </div>
+    <div class="zahlen">
+      <div class="zahl"><b>bis 60.000</b><span>Bienen leben im Sommer in einem Volk</span></div>
+      <div class="zahl"><b>1</b><span>Königin legt bis zu 2.000 Eier am Tag</span></div>
+      <div class="zahl"><b>16</b><span>Tage vom Ei bis zur fertigen Königin</span></div>
+      <div class="zahl"><b>ca. 6</b><span>Wochen lebt eine Sommerbiene</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>So werden Sie Imkerin oder Imker</h2>
+    <div class="raster">
+      <a class="karte" href="lernpfad.html"><h3>1. Reinschnuppern</h3><p>Der Lernpfad führt Sie in acht Stationen vom ersten Interesse bis zum eigenen Honig, mit kleinem Quiz an jeder Station.</p></a>
+      <a class="karte" href="termine.html"><h3>2. Uns treffen</h3><p>Besuchen Sie uns auf einem Markt oder Fest in der Gegend. Wir freuen uns über jede Frage.</p></a>
+      <a class="karte" href="mitglied.html"><h3>3. Mitglied werden</h3><p>Mit der Mitgliedschaft bekommen Sie Pate, Fachwissen und Gemeinschaft. Antrag zum Ausdrucken gibt es hier.</p></a>
+      <a class="karte" href="koenigin.html"><h3>4. Tiefer einsteigen</h3><p>Wie entsteht eigentlich eine Königin? Lesen Sie, wie Imker Königinnen selbst nachziehen.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="band honig">
+  <div class="wrap zwei">
+    <div class="foto-platz">Platz für ein Foto:<br>Vereinsmitglieder am Bienenstand</div>
+    <div>
+      <h2>Bienenschwarm gesichtet?</h2>
+      <p>Hängt eine Traube aus Bienen an einem Ast oder Zaun? Keine Sorge: Schwärmende Bienen sind meist sehr friedlich. Melden Sie sich bei uns, wir holen den Schwarm ab.</p>
+      <a class="btn" href="schwarm.html">Schwarm melden</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer id="fuss"></footer>
+<script src="js/termine.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

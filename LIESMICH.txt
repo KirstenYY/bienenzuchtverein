@@ -1,0 +1,16 @@
+Website Bienenzuchtverein Holz – Kurzanleitung
+
+HOCHLADEN: Den gesamten Inhalt dieses Ordners (alle .html-Dateien und die Ordner css, js, fonts, downloads)
+in das Hauptverzeichnis des Webspace laden. index.html ist die Startseite.
+
+TERMINE PFLEGEN: Datei js/termine.js mit einem Texteditor öffnen. Jeder Termin ist ein Block { ... }.
+Datum immer im Format "JJJJ-MM-TT". Der Button „Nächster Termin“ auf der Startseite aktualisiert sich von selbst.
+
+FOTOS EINSETZEN: Die gestrichelten Felder „Platz für ein Foto“ ersetzen, z. B. durch
+<img src="bilder/stand.jpg" alt="Vereinsmitglieder am Bienenstand" style="border-radius:18px">
+
+VOR DER VERÖFFENTLICHUNG ERGÄNZEN:
+- impressum.html: Vereinsregister (falls e.V.)
+- datenschutz.html: Name des Hosters, Speicherdauer der Logfiles
+- mitglied.html: Beiträge
+- js/termine.js: echte Daten (alle Termine sind derzeit „vorläufig“)

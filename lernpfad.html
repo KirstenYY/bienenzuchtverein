@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernpfad Imkern – Bienenzuchtverein Holz</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="kopf"></header>
+<main>
+<section class="seitenkopf">
+  <div class="wrap">
+    <div>
+      <h1>Der Lernpfad: in 8 Stationen zum eigenen Volk</h1>
+      <p class="lead">Lesen Sie in Ruhe, beantworten Sie die Quizfrage, und Station für Station füllt sich Ihre Wabe. Ihr Fortschritt bleibt nur in Ihrem Browser gespeichert.</p>
+      <div class="fortschritt">
+        <div class="balken" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="balken"><i></i></div>
+        <strong id="stand">0 von 8 Stationen</strong>
+        <button class="btn rand" id="reset" type="button">Neu beginnen</button>
+      </div>
+    </div>
+    <svg viewBox="-60 -60 120 120" aria-hidden="true"><path d="M0-56 48-28v56L0 56-48 28v-56z" fill="#f7c600"/><path d="M0-40 35-20v40L0 40-35 20v-40z" fill="#fff3a6"/><path d="M-24 18c10-30 34-30 44-10" fill="none" stroke="#a86f00" stroke-width="3" stroke-dasharray="3 6" stroke-linecap="round"/><g transform="translate(22 4) rotate(-20)"><ellipse cx="-4" cy="-9" rx="8" ry="5" fill="#fff" stroke="#1c2a1e"/><ellipse cx="6" cy="-9" rx="8" ry="5" fill="#fff" stroke="#1c2a1e"/><ellipse rx="12" ry="8" fill="#f7c600" stroke="#1c2a1e" stroke-width="1.6"/><path d="M-3-7.5v15M4-7v14" stroke="#1c2a1e" stroke-width="3"/><circle cx="12" cy="-1" r="5" fill="#1c2a1e"/></g></svg>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="pfad" id="pfad"></div>
+  </div>
+</section>
+
+<section class="band gruen" id="ziel">
+  <div class="wrap zwei">
+    <div>
+      <h2 id="ziel-titel">Am Ziel? Dann kommt der schönste Teil</h2>
+      <p class="lead">Lesen ist gut, am Volk stehen ist besser. Als Mitglied bekommen Sie eine Patin oder einen Paten und lernen das Imkern direkt am Bienenstand.</p>
+      <div class="btns"><a class="btn honig" href="mitglied.html">Mitglied werden</a><a class="btn rand" style="color:#fff;box-shadow:inset 0 0 0 2px #fff" href="kontakt.html">Erst mal Fragen stellen</a></div>
+    </div>
+    <div class="foto-platz" style="background:#0a2615;color:#ffd84a;border-color:#ffd84a">Platz für ein Foto:<br>Patin und Neu-Imker am offenen Volk</div>
+  </div>
+</section>
+</main>
+<footer id="fuss"></footer>
+<script src="js/termine.js"></script>
+<script src="js/site.js"></script>
+<script>
+{
+const STATIONEN = [
+  {t:"Das Bienenvolk", k:"Wer lebt in der Kiste?", h:`
+    <p>Ein Bienenvolk ist eine Familie mit klarer Arbeitsteilung. Es funktioniert nur als Ganzes, eine einzelne Biene kann allein nicht überleben.</p>
+    <ul><li><b>Die Königin</b> ist die einzige Mutter im Volk. Im Frühsommer legt sie bis zu 2.000 Eier am Tag.</li>
+    <li><b>Arbeiterinnen</b> sind weiblich und erledigen alles: putzen, Brut pflegen, Waben bauen, bewachen, Nektar und Pollen sammeln. Im Sommer leben bis zu 60.000 von ihnen in einem Volk.</li>
+    <li><b>Drohnen</b> sind die Männchen. Sie sammeln nicht und stechen nicht, ihre Aufgabe ist die Paarung mit jungen Königinnen. Im Spätsommer werfen die Arbeiterinnen sie hinaus.</li></ul>
+    <p>Eine Sommerbiene lebt nur etwa sechs Wochen, eine Winterbiene dagegen mehrere Monate. Sie bringt das Volk durch den Winter.</p>`,
+   q:"Wer sammelt im Bienenvolk Nektar und Pollen?", o:["Die Drohnen","Die Arbeiterinnen","Die Königin"], r:1,
+   e:"Richtig! Nur die Arbeiterinnen fliegen zum Sammeln aus. Drohnen und Königin werden versorgt."},
+  {t:"Das Bienenjahr", k:"Was passiert wann?", h:`
+    <ul><li><b>Januar bis Februar:</b> Die Bienen sitzen dicht als Wintertraube zusammen und wärmen sich. Der Imker lässt sie in Ruhe.</li>
+    <li><b>März bis April:</b> Erste Reinigungsflüge, Weidenkätzchen und Obstblüte liefern Pollen und Nektar. Das Volk wächst rasch.</li>
+    <li><b>Mai bis Juni:</b> Hochsaison und Schwarmzeit. Jetzt schaut der Imker etwa jede Woche ins Volk. Die Frühtracht wird geerntet.</li>
+    <li><b>Juli bis August:</b> Sommerernte, danach Behandlung gegen die Varroamilbe und Auffüttern mit Winterfutter.</li>
+    <li><b>September bis Dezember:</b> Das Volk zieht Winterbienen auf und wird kleiner. Im brutfreien Winter folgt meist eine zweite Varroabehandlung.</li></ul>`,
+   q:"Wann ist die Hauptarbeitszeit für Imker?", o:["Im Winter","Von Mai bis Juni","Im Oktober"], r:1,
+   e:"Genau. Im Mai und Juni wachsen die Völker am stärksten und wollen schwärmen, da ist der Imker am meisten gefordert."},
+  {t:"Zeit und Kosten", k:"Passt das in mein Leben?", h:`
+    <p>Imkern ist ein Hobby, das sich gut mit Beruf und Familie verbinden lässt. In der Saison sollten Sie etwa einmal pro Woche eine bis zwei Stunden für Ihre Völker einplanen, im Winter fast nichts.</p>
+    <p>Wir empfehlen, mit <b>zwei Völkern</b> zu beginnen. So können Sie vergleichen und ein schwaches Volk mit dem starken unterstützen.</p>
+    <p>Für den Start mit zwei Völkern samt Beuten, Schutzkleidung und Werkzeug sollten Sie grob mit <b>600 bis 1.000 Euro</b> rechnen. Teure Geräte wie die Honigschleuder müssen Sie nicht sofort kaufen: Fragen Sie im Verein, wer Ihnen aushelfen kann.</p>
+    <p class="klein">Die Beträge sind Richtwerte und hängen stark von der Ausstattung ab.</p>`,
+   q:"Mit wie vielen Völkern sollten Einsteiger am besten anfangen?", o:["Mit einem","Mit zwei","Mit zehn"], r:1,
+   e:"Richtig! Zwei Völker lassen sich vergleichen und gegenseitig stützen, und die Arbeit bleibt überschaubar."},
+  {t:"Die Ausrüstung", k:"Was brauche ich?", h:`
+    <ul><li><b>Beute:</b> So heißt die Bienenwohnung. Heute nutzt man meist Magazinbeuten aus übereinandergestellten Kisten (Zargen) mit herausnehmbaren Rähmchen.</li>
+    <li><b>Schutzkleidung:</b> Schleier oder Imkerjacke mit Schleier, dazu Handschuhe für den Anfang.</li>
+    <li><b>Smoker:</b> Etwas Rauch beruhigt die Bienen bei der Durchsicht.</li>
+    <li><b>Stockmeißel:</b> Das wichtigste Werkzeug, um die mit Kittharz verklebten Rähmchen zu lösen.</li>
+    <li><b>Bienenbesen oder Feder,</b> um Bienen sanft von Waben zu kehren.</li>
+    <li><b>Futtergeschirr</b> und später für die Ernte Entdeckelungsgabel, Schleuder, Siebe und Gläser.</li></ul>
+    <p>Wichtig: Alle Völker im Verein sollten möglichst gleiche Rähmchenmaße haben. Dann kann man sich gegenseitig mit Waben aushelfen. Sprechen Sie uns vor dem Kauf an!</p>`,
+   q:"Wie nennt man die Bienenwohnung?", o:["Beute","Stall","Korbhaus"], r:0,
+   e:"Genau, die Bienenwohnung heißt Beute. Mit Beute im Sinne von Diebesgut hat das Wort nichts zu tun."},
+  {t:"Pflichten und Regeln", k:"Was muss ich anmelden?", h:`
+    <ul><li><b>Anmeldung:</b> Wer Bienen hält, muss das spätestens bei Beginn der Haltung der zuständigen Veterinärbehörde melden, mit Anzahl der Völker und Standort.</li>
+    <li><b>Gesundheit:</b> Bienen dürfen nur mit einem amtlichen Gesundheitszeugnis den Standort wechseln oder gekauft werden. Es bestätigt, dass die Völker frei von der Amerikanischen Faulbrut sind.</li>
+    <li><b>Varroa:</b> Die Varroamilbe muss jedes Jahr mit zugelassenen Mitteln behandelt werden. Behandlungen werden im Bestandsbuch notiert.</li>
+    <li><b>Nachbarn:</b> Einen festen Mindestabstand gibt es nicht, aber Rücksicht ist Ehrensache. Eine Hecke vor dem Flugloch lenkt die Bienen nach oben.</li>
+    <li><b>Versicherung:</b> Über die Mitgliedschaft im Verein und Landesverband sind Imker in der Regel haftpflichtversichert. Die Einzelheiten erklären wir Ihnen gern.</li></ul>`,
+   q:"Was brauchen Bienenvölker, wenn sie gekauft oder umgesetzt werden?", o:["Einen Impfpass","Ein amtliches Gesundheitszeugnis","Gar nichts"], r:1,
+   e:"Richtig! Das Gesundheitszeugnis schützt vor der Verbreitung der Amerikanischen Faulbrut."},
+  {t:"Kurs und Pate", k:"Wie lerne ich das Handwerk?", h:`
+    <p>Imkern lernt man am besten mit den Händen. Deshalb begleitet Sie im Bienenzuchtverein Holz ein erfahrenes Mitglied durch Ihr erstes Jahr.</p>
+    <ul><li>Sie schauen bei Durchsichten über die Schulter und dürfen bald selbst Waben ziehen.</li>
+    <li>Sie lernen, eine Königin zu finden, Brut zu beurteilen und Schwarmstimmung zu erkennen.</li>
+    <li>Sie sind bei Varroabehandlung, Fütterung und Ernte dabei.</li></ul>
+    <p>Ergänzend lohnt sich ein Anfängerkurs. Solche Kurse bieten Vereine und Verbände im Saarland regelmäßig an; wir sagen Ihnen gern, wo der nächste stattfindet.</p>`,
+   q:"Was ist der beste Weg, Imkern zu lernen?", o:["Nur Videos ansehen","Mit einem Paten direkt am Volk","Einfach ein Volk kaufen und ausprobieren"], r:1,
+   e:"Genau! Ein Pate zeigt Ihnen am echten Volk, worauf es ankommt."},
+  {t:"Das erste Volk", k:"Woher bekomme ich Bienen?", h:`
+    <p>Den Anfang macht meist ein <b>Ableger</b>: ein kleines junges Volk mit einer Königin, das im Frühsommer gebildet wird. Er wächst bis zum Herbst zu einem vollwertigen Volk heran.</p>
+    <ul><li>Kaufen Sie Bienen möglichst in der Region und immer mit Gesundheitszeugnis.</li>
+    <li>Achten Sie auf sanftmütige Bienen. Viele Imker im Verein können Ableger abgeben.</li>
+    <li>Der Standort sollte morgens Sonne bekommen, windgeschützt sein und gut erreichbar, auch mit vollen Honigkisten.</li></ul>
+    <p>Im ersten Jahr steht nicht der Honig im Vordergrund, sondern ein starkes, gesundes Volk, das gut über den Winter kommt.</p>`,
+   q:"Womit beginnen die meisten Einsteiger?", o:["Mit einem Ableger","Mit einem wilden Schwarm aus dem Wald","Mit einer einzelnen Königin"], r:0,
+   e:"Richtig! Ein Ableger ist klein, friedlich und ideal zum Lernen."},
+  {t:"Die erste Honigernte", k:"Endlich: Honig!", h:`
+    <p>Geerntet wird nur reifer Honig. Die Bienen verschließen ihn mit einem Wachsdeckel, wenn er genug Wasser verloren hat.</p>
+    <ul><li>Mit einem Refraktometer prüft der Imker den Wassergehalt. Unter 18 Prozent ist ideal, dann verdirbt der Honig nicht.</li>
+    <li>Die Waben werden entdeckelt, in der Schleuder ausgeschleudert und der Honig wird gesiebt.</li>
+    <li>Nach einigen Tagen Ruhe wird er in saubere Gläser gefüllt. Wer Honig verkauft, muss die Kennzeichnungsregeln beachten.</li></ul>
+    <p>Und dann kommt der Moment, auf den alle hinarbeiten: das erste Brot mit Honig aus dem eigenen Garten.</p>`,
+   q:"Woran erkennt man, dass Honig reif ist?", o:["Er ist dunkel gefärbt","Die Bienen haben die Zellen verdeckelt und der Wassergehalt ist niedrig","Er riecht süß"], r:1,
+   e:"Genau! Verdeckelte Waben und ein Wassergehalt unter 18 Prozent zeigen reifen Honig."}
+];
+
+const KEY="bzvholz-lernpfad";
+let erledigt=[];
+try{erledigt=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){erledigt=[]}
+const speichern=()=>{try{localStorage.setItem(KEY,JSON.stringify(erledigt))}catch(e){}};
+
+const pfad=document.getElementById("pfad");
+pfad.innerHTML=STATIONEN.map((s,i)=>`
+  <details class="station${erledigt.includes(i)?" fertig":""}" id="station-${i+1}"${i===0&&!erledigt.length?" open":""}>
+    <summary><span class="nr">${i+1}</span><div><h3>${s.t}</h3><span class="klein">${s.k}</span></div><span class="stat">${erledigt.includes(i)?"✓ geschafft":"offen"}</span></summary>
+    <div class="inhalt">${s.h}
+      <div class="quiz"><p>${s.q}</p><div class="opts">${s.o.map((o,j)=>`<button type="button" data-s="${i}" data-o="${j}">${o}</button>`).join("")}</div><p class="fb" aria-live="polite"></p></div>
+    </div>
+  </details>`).join("");
+
+function aktualisieren(){
+  const n=erledigt.length;
+  document.querySelector("#balken i").style.width=(n/8*100)+"%";
+  document.getElementById("balken").setAttribute("aria-valuenow",n);
+  document.getElementById("stand").textContent=`${n} von 8 Stationen`;
+  document.getElementById("ziel-titel").textContent=n===8?"Geschafft! Sie kennen jetzt die Grundlagen":"Am Ziel? Dann kommt der schönste Teil";
+}
+aktualisieren();
+
+pfad.addEventListener("click",ev=>{
+  const b=ev.target.closest("button[data-s]");if(!b)return;
+  const i=+b.dataset.s,j=+b.dataset.o,s=STATIONEN[i],box=b.closest(".quiz"),fb=box.querySelector(".fb");
+  box.querySelectorAll("button").forEach(x=>x.classList.remove("richtig","falsch"));
+  if(j===s.r){
+    b.classList.add("richtig");fb.textContent=s.e;
+    if(!erledigt.includes(i)){erledigt.push(i);speichern()}
+    const st=b.closest(".station");st.classList.add("fertig");st.querySelector(".stat").textContent="✓ geschafft";
+    aktualisieren();
+    const next=document.getElementById("station-"+(i+2));
+    if(next){const w=document.createElement("button");w.type="button";w.className="btn";w.textContent="Weiter zu Station "+(i+2);w.style.marginTop="12px";w.onclick=()=>{next.open=true;next.scrollIntoView({behavior:"smooth"})};if(!box.querySelector(".btn"))box.appendChild(w)}
+  }else{b.classList.add("falsch");fb.textContent="Noch nicht ganz. Lesen Sie den Abschnitt oben noch einmal und versuchen Sie es erneut."}
+});
+document.getElementById("reset").addEventListener("click",()=>{erledigt=[];speichern();location.reload()});
+}
+</script>
+</body>
+</html>

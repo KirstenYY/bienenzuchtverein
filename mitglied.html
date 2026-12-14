@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitglied werden – Bienenzuchtverein Holz</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="kopf"></header>
+<main>
+<section class="seitenkopf">
+  <div class="wrap">
+    <div>
+      <h1>Mitglied werden im Bienenzuchtverein Holz</h1>
+      <p class="lead">Ob Sie schon Bienen haben oder erst davon träumen: Bei uns sind Einsteiger genauso willkommen wie alte Hasen. Auch wer einfach Bienen mag und den Verein unterstützen will, kann Mitglied werden.</p>
+      <div class="btns"><a class="btn" href="downloads/beitrittserklaerung.pdf">Beitrittserklärung als PDF</a></div>
+    </div>
+    <svg viewBox="-60 -60 120 120" aria-hidden="true"><path d="M0-56 48-28v56L0 56-48 28v-56z" fill="#f7c600"/><rect x="-24" y="-30" width="48" height="60" rx="6" fill="#fff" stroke="#0a6e37" stroke-width="3"/><path d="M-14-14h28M-14-2h28M-14 10h16" stroke="#0a6e37" stroke-width="3" stroke-linecap="round"/><path d="M6 22l6 6 14-16" fill="none" stroke="#0a6e37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Das bekommen Sie als Mitglied</h2>
+    <div class="raster">
+      <div class="karte"><h3>Eine Patin oder einen Paten</h3><p>Ein erfahrenes Mitglied begleitet Sie durch Ihr erstes Bienenjahr, direkt am Volk.</p></div>
+      <div class="karte"><h3>Austausch und Gemeinschaft</h3><p>Fragen klären, Erfahrungen teilen, gemeinsam an Märkten und Festen teilnehmen.</p></div>
+      <div class="karte"><h3>Rückhalt im Verband</h3><p>Über den Kreisverband Saarbrücken und den Landesverband saarländischer Imker e.V. erhalten Sie Fortbildungen, Fachinformationen und in der Regel einen Versicherungsschutz als Imker.</p></div>
+      <div class="karte"><h3>Hilfe, wenn es drauf ankommt</h3><p>Ein Schwarm, eine kranke Brut, eine weisellose Kolonie: Im Verein ist schnell jemand da, der weiterweiß.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band honig">
+  <div class="wrap">
+    <h2>Was kostet die Mitgliedschaft?</h2>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Posten</th><th>Betrag</th><th>Hinweis</th></tr></thead>
+      <tbody>
+        <tr><td>Jahresbeitrag Verein</td><td class="num">wird ergänzt</td><td>pro Mitglied und Jahr</td></tr>
+        <tr><td>Verbandsbeitrag</td><td class="num">wird ergänzt</td><td>wird in der Regel über den Verein abgerechnet, je nach Anzahl der Völker</td></tr>
+        <tr><td>Fördermitglied ohne Bienen</td><td class="num">wird ergänzt</td><td>für alle, die den Verein unterstützen möchten</td></tr>
+        <tr><td>Aufnahmegebühr</td><td class="num">wird ergänzt</td><td>falls erhoben</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="klein" style="margin-top:12px">Die genauen Beträge tragen wir hier nach. Bis dahin beantworten wir Ihre Fragen gern telefonisch oder per E-Mail.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap zwei">
+    <div>
+      <h2>In drei Schritten zum Mitglied</h2>
+      <ol class="schritte">
+        <li><h3>Antrag herunterladen</h3><p>Laden Sie die Beitrittserklärung als PDF herunter und drucken Sie sie aus.</p></li>
+        <li><h3>Ausfüllen und unterschreiben</h3><p>Tragen Sie Ihre Daten ein und, falls Sie schon Bienen halten, die Zahl Ihrer Völker.</p></li>
+        <li><h3>Abgeben</h3><p>Schicken Sie den Antrag per Post an die Vorsitzende oder geben Sie ihn bei einem Termin ab. Ein Foto oder Scan per E-Mail ist ebenfalls möglich.</p></li>
+      </ol>
+      <a class="btn" href="downloads/beitrittserklaerung.pdf">Beitrittserklärung als PDF</a>
+    </div>
+    <div class="karte">
+      <h3>Antrag senden an</h3>
+      <p id="adresse"></p>
+      <h3>Noch unsicher?</h3>
+      <p>Rufen Sie einfach an oder kommen Sie zu einem unserer <a href="termine.html">Termine</a>. Niemand muss am ersten Tag wissen, wie man eine Königin findet.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer id="fuss"></footer>
+<script src="js/termine.js"></script>
+<script src="js/site.js"></script>
+<script>
+{document.getElementById("adresse").innerHTML=`Bienenzuchtverein Holz<br>z. Hd. ${VEREIN.vorsitz}<br>Herchenbacherstraße 101<br>66292 Riegelsberg<br><br>E-Mail: <a href="mailto:${VEREIN.mail}">${VEREIN.mail}</a><br>Telefon: <a href="tel:${VEREIN.telLink}">${VEREIN.tel}</a>`}
+</script>
+</body>
+</html>
